@@ -1,0 +1,43 @@
+{
+  "eos_id": "eos3ujl",
+  "slug": "mtb-permeability",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "Permeability was not measured: a 1 means active against M. tuberculosis cells, a 0 active only on a target. The file holds the 3,757 training rows rebuilt from the model; 22 more rows it was fitted on were never published, and at least 11 of them are known drugs.",
+  "licence_note": "Radchenko et al. built the dataset from PubChem assay results and published it in the supplement of a CC BY 4.0 article. The structures and measurements come from PubChem depositors. The authors of the model published no data, and their code repository has no licence file.",
+  "label_origin": "proxy",
+  "negatives": "measured",
+  "training_subset": "train_split",
+  "n_trained": 3779,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "permeability_probability",
+      "status": "extracted",
+      "file": "data/permeability_probability.csv",
+      "n_rows": 3757,
+      "n_positives": 1867,
+      "label_type": "binary",
+      "label_rule": "1 (permeable): active in at least one target-based assay and in at least one cell-based M. tuberculosis assay; 0 (impermeable): active in a target-based assay and inactive in all cell-based assays tested",
+      "n_excluded": 0,
+      "n_dropped": 3,
+      "n_unparseable_smiles": 0,
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9863426/supplementaryFiles",
+      "source_key": "molecules-28-00633-s001.zip, file MtbPen5371ad.txt, columns Smiles and MtbPen",
+      "dataset_url": "https://doi.org/10.3390/molecules28020633",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.3390/molecules28020633",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "The released SVC (https://github.com/ersilia-os/eos3ujl/blob/63fce156e5b87f8e9b9ff8260f2fe82208e8de2b/model/checkpoints/model.pkl, the same file as in the authors' repository) was fitted on 3,779 rows. Its support vectors, unscaled with normalization.pkl, give the Mordred descriptors of training molecules. A split of the 5,368 usable rows with NumPy RandomState(1), test share 0.3, puts all 2,300 support vectors from this dataset on a row with the same molecular mass and label; all 782 descriptors are equal in a random 150 of them. Label definition from Radchenko et al. 2023.",
+      "note": "Rows are in the order of the source file. Left out: the 1,611 test rows of that split (803 permeable), which are not training data, and ebselen and two arsonic acids, which give the 5,368 compounds that Banerjee et al. 2024 report. The other 22 training rows come last in the model and are not in MtbPen5371ad as published. 14 of them are support vectors, all labelled 1: 11 match all 782 descriptors of isoniazid, ethambutol, pyrazinamide, prothionamide, cycloserine, 4-aminosalicylic acid, ofloxacin or levofloxacin (two rows), ciprofloxacin, bedaquiline and empagliflozin in DrugBank, one is close to terizidone, and two were not identified. The labels of the other 8 can't be read. Without stereochemistry, which the descriptors ignore, 16 stored rows repeat an earlier structure and 2 structures carry both labels. Missing descriptor values are filled at run time by a nearest-neighbour imputer that Ersilia fitted on 10,948 DrugBank molecules; it is not training data of the classifier."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
